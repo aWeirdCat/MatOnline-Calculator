@@ -19,7 +19,6 @@
 
 .store-breadcrumbs {
   display: flex;
-  align-items: center;
   gap: 0.5rem;
   font-size: 0.8rem;
   font-weight: 500;
@@ -32,7 +31,6 @@
 
 .store-brand-card {
   display: flex;
-  align-items: center;
   gap: 1.25rem;
   background-color: var(--bg-secondary);
   border: 1px solid var(--border-subtle);
@@ -64,12 +62,8 @@
 }
 
 .store-brand-badge {
-  display: inline-flex;
-  align-items: center;
-  justify-content: center;
   width: fit-content;
   padding: 0.25rem 0.85rem;
-  border-radius: 9999px;
   font-size: 0.75rem;
   font-weight: 600;
   background-color: var(--bg-panel);
@@ -123,7 +117,6 @@
 
 .store-section-label {
   display: flex;
-  align-items: center;
   justify-content: space-between;
   margin-bottom: 0.875rem;
 }
@@ -188,15 +181,6 @@
   margin-bottom: 0.25rem;
 }
 
-.denom-hot-tag {
-  display: inline-flex;
-  align-items: center;
-  justify-content: center;
-  width: 18px;
-  height: 18px;
-  border-radius: 9999px;
-  background-color: #f97316;
-  color: #ffffff;
 }
 
 .denom-title {
@@ -240,7 +224,7 @@
   background-color: var(--bg-panel);
   border: 1px solid var(--border-subtle);
   border-radius: var(--radius-sm);
-  padding: 0.15rem 0.25rem;
+  padding: 0.2rem 0.35rem;
 }
 
 .stepper-btn {
@@ -249,6 +233,8 @@
   display: flex;
   align-items: center;
   justify-content: center;
+  padding: 0;
+  line-height: 1;
   background: transparent;
   border: none;
   color: var(--text-main);
@@ -261,7 +247,6 @@
 
 .stepper-btn:hover:not(:disabled) {
   background-color: var(--blue-primary);
-  color: #ffffff;
 }
 
 .stepper-btn:disabled {
@@ -277,8 +262,18 @@
   text-align: center;
 }
 
-/* Right Column: Checkout & Payment */
-.store-checkout-col {
+  /* Right Column: Checkout & Payment */
+  /* QR Animation Styles */
+  @keyframes qr-fade-in {
+    from { opacity: 0; transform: scale(0.98); }
+    to { opacity: 1; transform: scale(1); }
+  }
+
+  .qr-animating { animation: qr-fade-in 0.3s ease-out forwards; }
+
+  }
+
+  .store-checkout-col {
   display: flex;
   flex-direction: column;
   gap: 1rem;
@@ -296,7 +291,6 @@
 .checkout-header {
   display: flex;
   justify-content: space-between;
-  align-items: center;
   margin-bottom: 0.875rem;
 }
 
@@ -341,7 +335,6 @@
 .checkout-item-row {
   display: flex;
   justify-content: space-between;
-  align-items: center;
   font-size: 0.825rem;
   padding: 0.35rem 0;
   border-bottom: 1px dashed var(--border-subtle);
@@ -349,7 +342,6 @@
 
 .item-row-left {
   display: flex;
-  align-items: center;
   gap: 0.5rem;
 }
 
@@ -368,7 +360,6 @@
 
 .item-row-right {
   display: flex;
-  align-items: center;
   gap: 0.5rem;
   color: var(--text-main);
   font-weight: 600;
@@ -403,7 +394,6 @@
 .breakdown-row {
   display: flex;
   justify-content: space-between;
-  align-items: center;
   font-size: 0.825rem;
   color: var(--text-muted);
 }
@@ -444,11 +434,8 @@
 .btn-whatsapp-checkout {
   width: 100%;
   display: flex;
-  align-items: center;
-  justify-content: center;
   gap: 0.5rem;
   background-color: #16a34a;
-  color: #ffffff;
   border: none;
   border-radius: var(--radius-sm);
   padding: 0.75rem 1rem;
@@ -481,7 +468,6 @@
 .payment-card-header {
   display: flex;
   justify-content: space-between;
-  align-items: center;
   margin-bottom: 0.75rem;
 }
 
@@ -517,7 +503,6 @@
 .bank-row {
   display: flex;
   justify-content: space-between;
-  align-items: center;
   font-size: 0.8rem;
 }
 
@@ -532,7 +517,6 @@
 
 .acc-number-row {
   display: flex;
-  align-items: center;
   gap: 0.4rem;
 }
 
@@ -560,7 +544,6 @@
 /* QR Preview Box */
 .qr-preview-box {
   display: flex;
-  align-items: center;
   gap: 0.75rem;
   background-color: var(--bg-panel);
   border: 1px solid var(--border-subtle);
@@ -627,16 +610,15 @@
   background-color: var(--bg-secondary);
   border: 1px solid var(--border-subtle);
   border-radius: var(--radius-md);
-  max-width: 320px;
-  width: 100%;
-  padding: 1.25rem;
+  width: fit-content;
+  max-width: 90vw;
+  padding: 24px;
   box-shadow: 0 12px 36px rgba(0, 0, 0, 0.5);
 }
 
 .qr-modal-header {
   display: flex;
   justify-content: space-between;
-  align-items: center;
   margin-bottom: 1rem;
 }
 
@@ -657,15 +639,16 @@
 .qr-modal-body {
   display: flex;
   flex-direction: column;
-  align-items: center;
   gap: 0.875rem;
 }
 
 .qr-modal-img {
-  width: 200px;
-  height: 200px;
-  background: #ffffff;
-  padding: 6px;
+  width: 100%;
+  max-width: 300px;
+  height: auto;
+  object-fit: contain;
+  display: block;
+  margin: 0 auto;
   border-radius: 8px;
 }
 
@@ -674,3 +657,4 @@
   font-size: 0.825rem;
   color: var(--text-muted);
 }
+

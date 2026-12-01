@@ -147,7 +147,10 @@ ${t.summarySave} ${formatRM(Math.max(0, calc.netSavingsRM))}`;
           <button
             type="button"
             className={`nav-tab-btn ${activeTab === 'calculator' ? 'active' : ''}`}
-            onClick={() => setActiveTab('calculator')}
+            onClick={() => {
+              setActiveTab('calculator');
+              setShowWizard(true);
+            }}
           >
             MAT2 Calculator
           </button>
@@ -231,77 +234,26 @@ ${t.summarySave} ${formatRM(Math.max(0, calc.netSavingsRM))}`;
         <StoreSection t={t} onNotify={triggerToast} />
       )}
 
-      {/* VIEW 2: MAT2 CALCULATOR VIEW */}
+      {/* VIEW 2: MAT2 CALCULATOR VIEW (Wizard-Only Mode) */}
       {activeTab === 'calculator' && (
-        <>
-          {/* TOP ROW: Header with Setup Wizard & Reseller Deal Analyzer */}
-          <div className="desktop-top-grid">
-            <Header lang={lang} setLang={setLang} t={t} onOpenWizard={() => setShowWizard(true)} />
-            <ResellerDealAnalyzer t={t} />
+        <div className="calculator-empty-canvas">
+          <div className="calculator-empty-card">
+            <div className="calculator-empty-badge mono">MAT2 CALCULATOR</div>
+            <h2>{lang === 'bm' ? 'Kalkulator Bajet MAT2' : 'MAT2 Budget Calculator'}</h2>
+            <p>
+              {lang === 'bm'
+                ? 'Kira modal Gold, voucher event, dan jumlah duit RM yang diperlukan langkah demi langkah.'
+                : 'Calculate your starting Gold, event vouchers, and exact RM needed step-by-step.'}
+            </p>
+            <button
+              type="button"
+              className="launch-wizard-btn"
+              onClick={() => setShowWizard(true)}
+            >
+              {lang === 'bm' ? 'Buka Setup Wizard' : 'Launch Setup Wizard'}
+            </button>
           </div>
-
-          {/* MAIN ROW: 2-Column Side-by-Side */}
-          <div className="desktop-main-grid">
-            {/* Left Column: Target Item + Balance & Funds */}
-            <div className="desktop-col">
-              <TargetItemSection
-                targetQty={targetQty}
-                setTargetQty={setTargetQty}
-                gemPrice={gemPrice}
-                setGemPrice={setGemPrice}
-                unitPrice={calc.unitPrice}
-                fullRMCost={calc.fullRMCost}
-                targetType={targetType}
-                setTargetType={setTargetType}
-                t={t}
-              />
-
-              <BalanceFundsSection
-                modalGold={modalGold}
-                setModalGold={setModalGold}
-                useCheapFund={useCheapFund}
-                setUseCheapFund={setUseCheapFund}
-                useExpFund={useExpFund}
-                setUseExpFund={setUseExpFund}
-                useReloadEvent={useReloadEvent}
-                setUseReloadEvent={setUseReloadEvent}
-                reloadVoucher={reloadVoucher}
-                setReloadVoucher={setReloadVoucher}
-                fundShortfall={calc.fundShortfall}
-                totalFundCost={calc.totalFundCost}
-                t={t}
-              />
-            </div>
-
-            {/* Right Column: Calculation Ledger */}
-            <div className="desktop-col">
-              <CalculationLedgerSection
-                targetQty={safeQty}
-                unitLabel={calc.unitLabel}
-                unitPrice={calc.unitPrice}
-                fullGoldCost={calc.fullGoldCost}
-                fullRMCost={calc.fullRMCost}
-                modalGold={safeModalGold}
-                totalFundCost={calc.totalFundCost}
-                balanceAfterFund={calc.balanceAfterFund}
-                fundShortfall={calc.fundShortfall}
-                totalVoucherYield={calc.totalVoucherYield}
-                coveredItems={calc.coveredItems}
-                dustVoucher={calc.dustVoucher}
-                remainingItems={calc.remainingItems}
-                remainingItemsGold={calc.remainingItemsGold}
-                usableGold={calc.usableGold}
-                netItemDeficit={calc.netItemDeficit}
-                extraGoldNeeded={calc.extraGoldNeeded}
-                extraRMNeeded={calc.extraRMNeeded}
-                actualTotalRM={calc.actualTotalRM}
-                netSavingsRM={calc.netSavingsRM}
-                onCopySummary={handleCopySummary}
-                t={t}
-              />
-            </div>
-          </div>
-        </>
+        </div>
       )}
 
       {/* Footer */}

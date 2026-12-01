@@ -1,437 +1,652 @@
-/* Setup Wizard Modal Styles — Midnight Black × Electric Blue × Sunset Orange */
-.wizard-overlay {
+.calculator-empty-canvas {
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  min-height: 60vh;
+  padding: 24px 16px;
+}
+
+.calculator-empty-card {
+  max-width: 440px;
+  width: 100%;
+  background: var(--bg-card, #141824);
+  border: 1px solid var(--border-color, rgba(255, 255, 255, 0.1));
+  border-radius: 16px;
+  padding: 32px 24px;
+  text-align: center;
+  box-shadow: 0 12px 32px rgba(0, 0, 0, 0.25);
+}
+
+.calculator-empty-badge {
+  display: inline-block;
+  font-size: 0.72rem;
+  letter-spacing: 0.08em;
+  padding: 4px 10px;
+  border-radius: 999px;
+  background: rgba(99, 102, 241, 0.15);
+  color: #818cf8;
+  margin-bottom: 12px;
+}
+
+.calculator-empty-card h2 {
+  margin: 0 0 8px;
+  font-size: 1.35rem;
+}
+
+.calculator-empty-card p {
+  margin: 0 0 22px;
+  font-size: 0.92rem;
+  opacity: 0.8;
+  line-height: 1.5;
+}
+
+.launch-wizard-btn {
+  background: #6366f1;
+  color: #fff;
+  border: none;
+  border-radius: 10px;
+  padding: 12px 22px;
+  font-size: 0.95rem;
+  font-weight: 600;
+  cursor: pointer;
+  transition: transform 0.15s ease, background 0.15s ease;
+}
+
+.launch-wizard-btn:hover {
+  background: #4f46e5;
+  transform: translateY(-1px);
+}
+
+/* Modal Overlay & Card */
+.wizard-modal-overlay {
   position: fixed;
   inset: 0;
-  background-color: rgba(10, 10, 12, 0.85);
-  backdrop-filter: blur(8px);
-  z-index: 1000;
+  background: rgba(8, 10, 18, 0.75);
+  backdrop-filter: blur(6px);
   display: flex;
+  align-items: center;
   justify-content: center;
-  align-items: center;
-  padding: 1rem;
-  animation: fadeIn 0.2s ease;
+  padding: 16px;
+  z-index: 1000;
 }
 
-@keyframes fadeIn {
-  from { opacity: 0; }
-  to { opacity: 1; }
-}
-
-.wizard-card {
-  background-color: #1c1c1c;
-  border: 1px solid var(--border-subtle);
-  border-radius: var(--radius-lg);
+.wizard-modal-card {
   width: 100%;
-  max-width: 480px;
-  box-shadow: 0 20px 40px rgba(0, 0, 0, 0.8);
+  max-width: 540px;
+  max-height: 90vh;
   display: flex;
   flex-direction: column;
+  background: var(--bg-card, #141824);
+  color: var(--text-primary, #f8fafc);
+  border: 1px solid var(--border-color, rgba(255, 255, 255, 0.12));
+  border-radius: 18px;
+  box-shadow: 0 24px 60px rgba(0, 0, 0, 0.45);
   overflow: hidden;
-  animation: scaleUp 0.25s cubic-bezier(0.16, 1, 0.3, 1);
 }
 
-@keyframes scaleUp {
-  from { transform: scale(0.95); opacity: 0; }
-  to { transform: scale(1); opacity: 1; }
-}
-
-.wizard-header {
-  padding: 1rem 1.25rem 0.75rem;
-  background-color: #171717;
-  border-bottom: 1px solid var(--border-subtle);
+.wizard-modal-header {
   display: flex;
-  justify-content: space-between;
   align-items: center;
+  justify-content: space-between;
+  padding: 18px 22px 14px;
 }
 
-.wizard-step-badge {
-  font-size: 0.65rem;
-  font-weight: 700;
-  color: var(--blue-secondary);
-  background-color: var(--blue-surface);
-  border: 1px solid var(--blue-border);
-  padding: 0.15rem 0.5rem;
-  border-radius: var(--radius-sm);
-  letter-spacing: 0.04em;
+.wizard-step-pill {
+  font-size: 0.72rem;
+  text-transform: uppercase;
+  letter-spacing: 0.06em;
+  color: #818cf8;
+  margin-bottom: 4px;
 }
 
-.wizard-progress-dots {
-  display: flex;
-  gap: 0.35rem;
-}
-
-.wizard-progress-dots .dot {
-  width: 8px;
-  height: 8px;
-  border-radius: 50%;
-  background-color: #333333;
-  transition: all 0.2s ease;
-}
-
-.wizard-progress-dots .dot.active {
-  background-color: var(--blue-secondary);
-  box-shadow: 0 0 6px var(--blue-secondary);
-}
-
-.wizard-body {
-  padding: 1.25rem;
-  display: flex;
-  flex-direction: column;
-  gap: 0.875rem;
-}
-
-.wizard-title {
+.wizard-modal-title {
+  margin: 0;
   font-size: 1.15rem;
   font-weight: 700;
-  color: #FFFFFF;
-  letter-spacing: -0.015em;
 }
 
-.wizard-desc {
-  font-size: 0.72rem;
-  color: var(--text-muted);
-  line-height: 1.4;
-  margin-top: -0.5rem;
-}
-
-/* Step 1 Select Buttons */
-.wizard-options-grid {
-  display: grid;
-  grid-template-columns: 1fr 1fr;
-  gap: 0.75rem;
-  margin-top: 0.25rem;
-}
-
-.wizard-select-btn {
-  background-color: #242424;
-  border: 1.5px solid var(--border-subtle);
-  border-radius: var(--radius-md);
-  padding: 0.875rem 0.75rem;
-  text-align: left;
-  cursor: pointer;
-  transition: all 0.2s ease;
-}
-
-.wizard-select-btn:hover {
-  border-color: #444444;
-  background-color: #2a2a2a;
-}
-
-.wizard-select-btn.selected {
-  border-color: var(--blue-secondary);
-  background-color: var(--blue-surface);
-}
-
-.wizard-btn-content {
+.wizard-header-actions {
   display: flex;
   align-items: center;
-  gap: 0.75rem;
+  gap: 8px;
 }
 
-.wizard-card-icon {
-  height: 28px;
-  width: auto;
-  max-width: 36px;
-  object-fit: contain;
-  flex-shrink: 0;
-  filter: drop-shadow(0 2px 4px rgba(0, 0, 0, 0.5));
-}
-
-.select-btn-title {
-  font-size: 0.95rem;
-  font-weight: 700;
-  color: #FFFFFF;
-}
-
-.select-btn-sub {
-  font-size: 0.65rem;
-  color: var(--blue-secondary);
-  margin-top: 0.25rem;
-}
-
-.wizard-rate-toggle {
-  background-color: #171717;
-  border: 1px solid var(--border-subtle);
-  border-radius: var(--radius-sm);
-  padding: 0.5rem 0.75rem;
-  display: flex;
-  justify-content: space-between;
+.wizard-lang-toggle {
+  display: inline-flex;
   align-items: center;
-}
-
-.rate-toggle-label {
-  font-size: 0.68rem;
-  color: var(--text-muted);
-}
-
-.rate-toggle-buttons {
-  display: flex;
-  gap: 0.35rem;
-}
-
-.btn-sub-rate {
-  font-size: 0.62rem;
-  padding: 0.2rem 0.5rem;
-  border-radius: var(--radius-sm);
-  border: 1px solid var(--border-subtle);
-  background-color: #242424;
-  color: #D4D4D4;
-  cursor: pointer;
-}
-
-.btn-sub-rate.active {
-  border-color: var(--blue-secondary);
-  background-color: var(--blue-primary);
-  color: #FFFFFF;
-}
-
-/* Quantity input group */
-.wizard-input-group {
-  display: flex;
-  flex-direction: column;
-  gap: 0.35rem;
-  margin-top: 0.25rem;
-}
-
-.wizard-input-label {
-  font-size: 0.72rem;
+  gap: 4px;
+  height: 32px;
+  padding: 0 10px;
+  border-radius: 8px;
+  border: 1px solid var(--border-color, rgba(255, 255, 255, 0.15));
+  background: rgba(255, 255, 255, 0.04);
+  color: inherit;
+  font-size: 0.78rem;
   font-weight: 600;
-  color: var(--text-main);
-}
-
-.wizard-number-input {
-  width: 100%;
-  background-color: #171717;
-  border: 1px solid var(--border-subtle);
-  border-radius: var(--radius-sm);
-  padding: 0.55rem 0.75rem;
-  font-family: var(--font-mono);
-  font-size: 1rem;
-  color: #FFFFFF;
-  outline: none;
-  transition: border-color 0.15s ease;
-}
-
-.wizard-number-input:focus {
-  border-color: var(--blue-secondary);
-}
-
-.wizard-presets-row {
-  display: flex;
-  gap: 0.35rem;
-  margin-top: 0.25rem;
-}
-
-.btn-wizard-preset {
-  padding: 0.2rem 0.6rem;
-  font-size: 0.68rem;
-  border-radius: var(--radius-sm);
-  background-color: #242424;
-  border: 1px solid var(--border-subtle);
-  color: #D4D4D4;
   cursor: pointer;
+  transition: background 0.15s ease, border-color 0.15s ease;
 }
 
-.btn-wizard-preset:hover,
-.btn-wizard-preset.active {
-  border-color: var(--blue-secondary);
-  color: #FFFFFF;
+.wizard-lang-toggle:hover {
+  background: rgba(99, 102, 241, 0.14);
+  border-color: rgba(99, 102, 241, 0.45);
 }
 
-/* Step 2 Funds List */
-.wizard-funds-list {
-  display: flex;
-  flex-direction: column;
-  gap: 0.625rem;
+.wizard-lang-toggle span {
+  opacity: 0.5;
+  transition: opacity 0.15s ease, color 0.15s ease;
 }
 
-.wizard-fund-card {
+.wizard-lang-toggle span.active {
+  opacity: 1;
+  color: #818cf8;
+}
+
+.wizard-lang-sep {
+  opacity: 0.35 !important;
+}
+
+.wizard-close-btn {
+  background: transparent;
+  border: 1px solid var(--border-color, rgba(255, 255, 255, 0.15));
+  color: inherit;
+  width: 32px;
+  height: 32px;
+  border-radius: 8px;
+  cursor: pointer;
+  font-size: 0.95rem;
   display: flex;
   align-items: center;
-  gap: 0.75rem;
-  background-color: #242424;
-  border: 1.5px solid var(--border-subtle);
-  border-radius: var(--radius-md);
-  padding: 0.75rem 1rem;
-  cursor: pointer;
-  transition: all 0.2s ease;
+  justify-content: center;
 }
 
-.wizard-fund-card:hover {
-  border-color: #444444;
+.wizard-progress-track {
+  height: 4px;
+  background: rgba(255, 255, 255, 0.08);
+  width: 100%;
 }
 
-.wizard-fund-card.checked {
-  border-color: var(--blue-secondary);
-  background-color: var(--blue-surface);
+.wizard-progress-fill {
+  height: 100%;
+  background: #6366f1;
+  transition: width 0.25s ease;
 }
 
-.wizard-checkbox {
-  width: 1.1rem;
-  height: 1.1rem;
-  accent-color: var(--blue-primary);
-}
-
-.fund-card-info {
+.wizard-modal-body {
+  padding: 20px 22px;
+  overflow-y: auto;
   flex: 1;
 }
 
-.fund-card-title-row {
-  display: flex;
-  justify-content: space-between;
-  align-items: center;
+.wizard-step-heading {
+  margin: 0 0 4px;
+  font-size: 1.1rem;
 }
 
-.fund-name {
-  font-size: 0.85rem;
-  font-weight: 700;
-  color: #FFFFFF;
+.wizard-step-sub {
+  margin: 0 0 18px;
+  font-size: 0.88rem;
+  opacity: 0.75;
 }
 
-.fund-cost {
-  font-size: 0.75rem;
-  color: var(--blue-secondary);
-  font-weight: 600;
-}
-
-.fund-benefit {
-  font-size: 0.68rem;
-  color: var(--text-muted);
-  margin-top: 0.15rem;
-}
-
-/* Step 3 Toggle Box */
-.wizard-toggle-box {
-  display: flex;
-  align-items: center;
-  gap: 0.625rem;
-  background-color: #242424;
-  border: 1px solid var(--border-subtle);
-  border-radius: var(--radius-sm);
-  padding: 0.75rem;
-  cursor: pointer;
-}
-
-.toggle-text {
-  font-size: 0.8rem;
-  font-weight: 600;
-  color: #FFFFFF;
-}
-
-/* Step 4 Summary & Actions */
-.wizard-summary-box {
-  background-color: #171717;
-  border: 1px solid var(--border-subtle);
-  border-radius: var(--radius-sm);
-  padding: 0.75rem 1rem;
-  display: flex;
-  flex-direction: column;
-  gap: 0.45rem;
-  font-size: 0.75rem;
-}
-
-.summary-line {
-  display: flex;
-  justify-content: space-between;
-  color: var(--text-muted);
-}
-
-.summary-line.highlight-line {
-  color: #FFFFFF;
-  padding: 0.2rem 0;
-}
-
-.summary-line.border-top-line {
-  border-top: 1px solid #2a2a2a;
-  padding-top: 0.4rem;
-  margin-top: 0.2rem;
-  font-size: 0.85rem;
-}
-
-.text-blue { color: var(--blue-secondary); }
-.text-orange { color: var(--orange-accent); }
-.text-green { color: #10B981; }
-
-.wizard-action-buttons {
+/* Step 1 */
+.wizard-type-grid {
   display: grid;
   grid-template-columns: 1fr 1fr;
-  gap: 0.625rem;
-  margin-top: 0.5rem;
+  gap: 12px;
+  margin-bottom: 18px;
 }
 
-.btn-wizard-copy {
-  background-color: var(--blue-surface);
-  border: 1px solid var(--blue-border);
-  color: var(--blue-secondary);
-  padding: 0.65rem 0.75rem;
-  border-radius: var(--radius-sm);
+.wizard-choice-card {
+  display: flex;
+  align-items: center;
+  gap: 12px;
+  padding: 14px;
+  border-radius: 12px;
+  border: 1px solid var(--border-color, rgba(255, 255, 255, 0.12));
+  background: rgba(255, 255, 255, 0.03);
+  color: inherit;
+  text-align: left;
+  cursor: pointer;
+  transition: border-color 0.15s ease, background 0.15s ease;
+}
+
+.wizard-choice-card.active {
+  border-color: #6366f1;
+  background: rgba(99, 102, 241, 0.14);
+}
+
+.wizard-choice-icon {
+  width: 36px;
+  height: 36px;
+  object-fit: contain;
+}
+
+.wizard-choice-text {
+  display: flex;
+  flex-direction: column;
+  gap: 2px;
+}
+
+.wizard-choice-text strong {
+  font-size: 0.95rem;
+}
+
+.wizard-choice-text span {
+  font-size: 0.75rem;
+  opacity: 0.75;
+}
+
+.wizard-field-group {
+  margin-bottom: 16px;
+}
+
+.wizard-field-label {
+  display: block;
+  font-size: 0.82rem;
   font-weight: 600;
-  font-size: 0.75rem;
+  margin-bottom: 8px;
+  opacity: 0.85;
+}
+
+.wizard-preset-row {
+  display: flex;
+  flex-wrap: wrap;
+  gap: 8px;
+  margin-bottom: 10px;
+}
+
+.wizard-preset-btn {
+  padding: 7px 12px;
+  border-radius: 8px;
+  border: 1px solid var(--border-color, rgba(255, 255, 255, 0.14));
+  background: rgba(255, 255, 255, 0.04);
+  color: inherit;
+  font-size: 0.84rem;
   cursor: pointer;
-  transition: all 0.2s ease;
 }
 
-.btn-wizard-copy:hover {
-  background-color: var(--blue-primary);
-  color: #FFFFFF;
+.wizard-preset-btn.active {
+  background: #6366f1;
+  border-color: #6366f1;
+  color: #fff;
+  font-weight: 600;
 }
 
-.btn-wizard-enter {
-  background-color: var(--orange-surface);
-  border: 1px solid var(--orange-border);
-  color: var(--orange-accent);
-  padding: 0.65rem 0.75rem;
-  border-radius: var(--radius-sm);
+.wizard-preview-badge {
+  margin-top: 12px;
+  padding: 12px 14px;
+  border-radius: 10px;
+  border: 1px solid rgba(99, 102, 241, 0.45);
+  background: rgba(99, 102, 241, 0.14);
+  color: #e0e7ff;
+  font-size: 0.9rem;
+  font-weight: 600;
+  text-align: center;
+}
+
+.wizard-input {
+  width: 100%;
+  padding: 10px 12px;
+  border-radius: 10px;
+  border: 1px solid var(--border-color, rgba(255, 255, 255, 0.16));
+  background: rgba(0, 0, 0, 0.2);
+  color: inherit;
+  font-size: 0.95rem;
+  box-sizing: border-box;
+}
+
+/* Step 2 */
+.wizard-tier-grid {
+  display: grid;
+  grid-template-columns: repeat(4, 1fr);
+  gap: 8px;
+  margin-bottom: 16px;
+}
+
+.wizard-tier-btn {
+  display: flex;
+  flex-direction: column;
+  align-items: center;
+  padding: 10px 6px;
+  border-radius: 10px;
+  border: 1px solid var(--border-color, rgba(255, 255, 255, 0.12));
+  background: rgba(255, 255, 255, 0.03);
+  color: inherit;
+  cursor: pointer;
+  gap: 3px;
+}
+
+.wizard-tier-btn.active {
+  border-color: #6366f1;
+  background: rgba(99, 102, 241, 0.16);
+}
+
+.wizard-tier-btn span {
+  font-size: 0.85rem;
+  font-weight: 600;
+}
+
+.wizard-tier-btn small {
+  font-size: 0.7rem;
+  opacity: 0.72;
+}
+
+.wizard-rm-preview {
+  margin-top: 8px;
+  font-size: 0.85rem;
+  opacity: 0.85;
+}
+
+/* Step 3 */
+.wizard-toggle-list {
+  display: flex;
+  flex-direction: column;
+  gap: 10px;
+  margin-bottom: 16px;
+}
+
+.wizard-toggle-card {
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  gap: 12px;
+  padding: 12px 14px;
+  border-radius: 12px;
+  border: 1px solid var(--border-color, rgba(255, 255, 255, 0.12));
+  background: rgba(255, 255, 255, 0.03);
+  color: inherit;
+  text-align: left;
+  cursor: pointer;
+}
+
+.wizard-toggle-card.active {
+  border-color: #6366f1;
+  background: rgba(99, 102, 241, 0.12);
+}
+
+.wizard-toggle-info {
+  display: flex;
+  flex-direction: column;
+  gap: 2px;
+}
+
+.wizard-toggle-info strong {
+  font-size: 0.92rem;
+}
+
+.wizard-toggle-info span {
+  font-size: 0.78rem;
+  opacity: 0.75;
+}
+
+.wizard-switch {
+  width: 40px;
+  height: 22px;
+  border-radius: 999px;
+  background: rgba(255, 255, 255, 0.2);
+  position: relative;
+  flex-shrink: 0;
+  transition: background 0.15s ease;
+}
+
+.wizard-switch::after {
+  content: '';
+  position: absolute;
+  top: 3px;
+  left: 3px;
+  width: 16px;
+  height: 16px;
+  border-radius: 50%;
+  background: #fff;
+  transition: transform 0.15s ease;
+}
+
+.wizard-switch.on {
+  background: #6366f1;
+}
+
+.wizard-switch.on::after {
+  transform: translateX(18px);
+}
+
+.wizard-reload-box {
+  padding: 14px;
+  border-radius: 12px;
+  border: 1px solid var(--border-color, rgba(255, 255, 255, 0.12));
+  background: rgba(255, 255, 255, 0.02);
+}
+
+.wizard-reload-header {
+  margin-bottom: 6px;
+  font-size: 0.92rem;
+}
+
+.wizard-reload-explain {
+  margin: 0 0 12px;
+  font-size: 0.8rem;
+  line-height: 1.45;
+  opacity: 0.8;
+}
+
+/* Step 4 Receipt */
+.wizard-receipt-card {
+  border-radius: 14px;
+  border: 1px solid var(--border-color, rgba(255, 255, 255, 0.14));
+  background: rgba(255, 255, 255, 0.03);
+  padding: 16px;
+  display: flex;
+  flex-direction: column;
+  gap: 14px;
+}
+
+.receipt-section {
+  border-top: 1px dashed var(--border-color, rgba(255, 255, 255, 0.14));
+  padding-top: 12px;
+}
+
+.receipt-section-title {
+  font-size: 0.78rem;
+  text-transform: uppercase;
+  letter-spacing: 0.06em;
+  opacity: 0.7;
+  margin-bottom: 8px;
   font-weight: 700;
-  font-size: 0.75rem;
-  cursor: pointer;
-  transition: all 0.2s ease;
 }
 
-.btn-wizard-enter:hover {
-  background-color: var(--orange-accent);
-  color: #000000;
-}
-
-/* Wizard Footer Navigation */
-.wizard-footer {
-  padding: 0.75rem 1.25rem;
-  background-color: #171717;
-  border-top: 1px solid var(--border-subtle);
+.receipt-row {
   display: flex;
   justify-content: space-between;
   align-items: center;
+  gap: 10px;
+  font-size: 0.88rem;
+  margin-bottom: 6px;
 }
 
-.btn-wizard-back {
-  background: transparent;
-  border: 1px solid var(--border-subtle);
-  color: var(--text-muted);
-  font-size: 0.72rem;
-  padding: 0.35rem 0.75rem;
-  border-radius: var(--radius-sm);
-  cursor: pointer;
-  transition: all 0.15s ease;
+.receipt-target {
+  font-size: 0.95rem;
+  margin-bottom: 0;
 }
 
-.btn-wizard-back:hover {
-  color: #FFFFFF;
-  border-color: #555555;
+.receipt-rate-compare {
+  background: rgba(0, 0, 0, 0.18);
+  border-radius: 8px;
+  padding: 8px 10px;
+  margin: 6px 0 10px;
 }
 
-.btn-wizard-next {
-  background-color: var(--blue-primary);
-  border: 1px solid var(--blue-secondary);
-  color: #FFFFFF;
-  font-size: 0.75rem;
+.reseller-highlight {
+  color: #34d399;
   font-weight: 600;
-  padding: 0.45rem 1.125rem;
-  border-radius: var(--radius-sm);
-  cursor: pointer;
-  transition: all 0.2s ease;
+  margin-bottom: 0;
 }
 
-.btn-wizard-next:hover {
-  background-color: #1d4ed8;
-  transform: translateY(-1px);
+.receipt-total-box {
+  background: rgba(99, 102, 241, 0.14);
+  border: 1px solid rgba(99, 102, 241, 0.35);
+  border-radius: 10px;
+  padding: 12px;
+  text-align: center;
+  margin-top: 8px;
+}
+
+.receipt-total-label {
+  font-size: 0.75rem;
+  text-transform: uppercase;
+  letter-spacing: 0.05em;
+  opacity: 0.85;
+}
+
+.receipt-total-amount {
+  font-size: 1.45rem;
+  font-weight: 800;
+  margin: 4px 0;
+}
+
+.receipt-total-sub {
+  font-size: 0.78rem;
+  color: #34d399;
+}
+
+.receipt-status-banner {
+  background: rgba(16, 185, 129, 0.14);
+  color: #34d399;
+  padding: 8px 12px;
+  border-radius: 8px;
+  font-size: 0.88rem;
+  font-weight: 600;
+  margin-bottom: 10px;
+}
+
+.receipt-note {
+  margin: 0;
+  font-size: 0.76rem;
+  opacity: 0.7;
+}
+
+/* Footer */
+.wizard-modal-footer {
+  display: flex;
+  justify-content: flex-end;
+  gap: 10px;
+  padding: 14px 22px;
+  border-top: 1px solid var(--border-color, rgba(255, 255, 255, 0.1));
+}
+
+.wizard-btn-secondary {
+  padding: 10px 16px;
+  border-radius: 10px;
+  border: 1px solid var(--border-color, rgba(255, 255, 255, 0.18));
+  background: transparent;
+  color: inherit;
+  font-weight: 600;
+  cursor: pointer;
+}
+
+.wizard-btn-primary {
+  padding: 10px 18px;
+  border-radius: 10px;
+  border: none;
+  background: #6366f1;
+  color: #fff;
+  font-weight: 600;
+  cursor: pointer;
+}
+
+.wizard-btn-primary:hover {
+  background: #4f46e5;
+}
+
+@media (max-width: 520px) {
+  .wizard-type-grid {
+    grid-template-columns: 1fr;
+  }
+  .wizard-tier-grid {
+    grid-template-columns: repeat(2, 1fr);
+  }
+}
+
+/* Step 2: Spin Breakdown & Starting Jewel Reference */
+.wizard-spin-note {
+  background: rgba(245, 158, 11, 0.1);
+  border: 1px solid rgba(245, 158, 11, 0.3);
+  color: #fbbf24;
+  border-radius: 10px;
+  padding: 10px 14px;
+  font-size: 0.84rem;
+  line-height: 1.45;
+  margin-bottom: 16px;
+}
+
+.wizard-inline-input {
+  flex: 1;
+  min-width: 140px;
+}
+
+.wizard-ref-table-wrap {
+  margin-top: 16px;
+  background: #0d1322;
+  border: 1px solid #1e293b;
+  border-radius: 12px;
+  overflow-x: auto;
+  padding: 12px;
+}
+
+.wizard-ref-table {
+  width: 100%;
+  border-collapse: collapse;
+  font-size: 0.82rem;
+  color: #cbd5e1;
+}
+
+.wizard-ref-table th {
+  text-align: left;
+  padding: 8px 10px;
+  color: #94a3b8;
+  font-weight: 600;
+  border-bottom: 1px solid #1e293b;
+  white-space: nowrap;
+}
+
+.wizard-ref-table td {
+  padding: 10px;
+  border-bottom: 1px solid rgba(30, 41, 59, 0.6);
+  white-space: nowrap;
+}
+
+.wizard-ref-table tbody tr {
+  cursor: pointer;
+  transition: background-color 0.15s ease;
+}
+
+.wizard-ref-table tbody tr:last-child td {
+  border-bottom: none;
+}
+
+.wizard-ref-table tbody tr:hover {
+  background: rgba(56, 189, 248, 0.08);
+}
+
+.wizard-ref-table tbody tr.active {
+  background: rgba(56, 189, 248, 0.14);
+  color: #f8fafc;
+}
+
+.wizard-ref-table tbody tr.active td:first-child {
+  box-shadow: inset 3px 0 0 #38bdf8;
+}
+
+.wizard-ref-table .text-center {
+  text-align: center;
+}
+
+.wizard-ref-table .fw-bold {
+  font-weight: 700;
+  color: #38bdf8;
+}
+
+.wizard-hint-text {
+  margin: 10px 4px 2px;
+  font-size: 0.78rem;
+  color: #94a3b8;
 }

@@ -1,7 +1,6 @@
 import React, { useState } from 'react';
 import { STORE_ITEMS, TRANSACTION_FEE, PAYMENT_DETAILS } from '../constants/storeData';
-import cibLogo from '../assets/cib-logo.svg';
-import qrImage from '../assets/payment/qr-code.svg';
+import qrImage from '../assets/payment/maybank_qr.jpg';
 import './StoreSection.css';
 
 export default function StoreSection({ t, onNotify }) {
@@ -103,8 +102,8 @@ export default function StoreSection({ t, onNotify }) {
           <span>Gift Cards</span>
         </div>
 
+        {/* Store Header - Removed Orange Logo */}
         <div className="store-brand-card">
-          <img src={cibLogo} alt="CiBmall Logo" className="store-cib-logo" />
           <div className="store-brand-info">
             <h2 className="store-brand-title">CiBmall</h2>
             <div className="store-brand-badge">Malaysia</div>
@@ -141,17 +140,6 @@ export default function StoreSection({ t, onNotify }) {
                   className={`denom-card ${isSelected ? 'selected' : ''}`}
                   onClick={() => handleQuickSelect(item.id)}
                 >
-                  {/* Top fire / hot badge if available */}
-                  <div className="denom-card-header">
-                    {item.tag && (
-                      <span className="denom-hot-tag" title="Hot Deal">
-                        <svg className="fire-icon" viewBox="0 0 24 24" width="12" height="12" fill="currentColor">
-                          <path d="M12 2c-.5 2-2 3.5-3.5 5.5C7 9.5 6 12 6 14.5c0 3.6 2.7 6.5 6 6.5s6-2.9 6-6.5c0-1.5-.5-3.5-2-5.5-1.5-2-3-3.5-3.5-5.5z"/>
-                        </svg>
-                      </span>
-                    )}
-                  </div>
-
                   <div className="denom-title">{item.title}</div>
 
                   <div className="denom-price-row font-tabular">
