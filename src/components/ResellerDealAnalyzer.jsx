@@ -1,6 +1,6 @@
 import React, { useState } from 'react';
 import { RESELLER_CONFIG } from '../constants/gameData';
-import { formatRM } from '../utils/calculator';
+import { formatRM, formatNumber } from '../utils/calculator';
 import luckcoinImg from '../assets/luckcoin.png';
 import './ResellerDealAnalyzer.css';
 
@@ -8,6 +8,7 @@ export default function ResellerDealAnalyzer({ t }) {
   const [spins, setSpins] = useState('');
   const [coins, setCoins] = useState('');
   const [gold, setGold] = useState('');
+  const [copied, setCopied] = useState(false);
 
   const cleanDecimal = (val) => {
     const str = String(val);
@@ -78,6 +79,24 @@ export default function ResellerDealAnalyzer({ t }) {
   const numericGold = parseFloat(gold) || 0;
   const retailStoreValue = numericGold * RESELLER_CONFIG.officialRate;
   const targetMaxPrice = numericGold * RESELLER_CONFIG.targetRate;
+  const savings = Math.max(0, retailStoreValue - targetMaxPrice);
+
+  const handleCopySummary = () => {
+    const summary = [
+      'MAT2 Reseller Deal Summary',
+      `• Spins: ${spins || '0'}`,
+      `• Luck Coins: ${coins || '0'}`,
+      `• Gold: ${formatNumber(numericGold)}G`,
+      `• Official Store Value: ${formatRM(retailStoreValue)}`,
+      `• Target Max Deal (RM650/50k): ${formatRM(targetMaxPrice)}`,
+      `• You Save: ${formatRM(savings)}`
+    ].join('\n');
+
+    navigator.clipboard.writeText(summary).then(() => {
+      setCopied(true);
+      setTimeout(() => setCopied(false), 2000);
+    });
+  };
 
   return (
     <div className="reseller-hud-card">
@@ -152,7 +171,14 @@ export default function ResellerDealAnalyzer({ t }) {
         </div>
 
         <div className="brand-corner mono">
-          b1337x
+          <button
+            type="button"
+            className="wizard-btn-primary"
+            onClick={handleCopySummary}
+            style={{ padding: '8px 14px', fontSize: '0.82rem' }}
+          >
+            {copied ? 'Copied!' : 'Copy Summary'}
+          </button>
         </div>
       </div>
     </div>

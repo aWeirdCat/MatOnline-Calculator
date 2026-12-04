@@ -1,6 +1,8 @@
 import React, { useState } from 'react';
 import { formatNumber, formatRM } from '../utils/calculator';
 import { RM_PER_GOLD, RESELLER_CONFIG, FUND_CHEAP, FUND_EXPENSIVE } from '../constants/gameData';
+import { translations } from '../constants/translations';
+import ResellerDealAnalyzer from './ResellerDealAnalyzer';
 import gemImg from '../assets/gem.png';
 import luckcoinImg from '../assets/luckcoin.png';
 import './SetupWizardModal.css';
@@ -171,6 +173,7 @@ export default function SetupWizardModal({
   const initialQtyNum = Number(initialTargetQty ?? 339);
   const matchedPreset = FIRST_SPIN_PRESETS.find((p) => p.fullSpinGems === initialQtyNum);
 
+  const [activeWizardTab, setActiveWizardTab] = useState('wizard'); // 'wizard' | 'reseller'
   const [step, setStep] = useState(1);
   const [targetType, setTargetType] = useState('gem'); // 'gem' | 'spin'
   const [qty, setQty] = useState(initialTargetQty ?? 339);
@@ -330,7 +333,9 @@ ${copy.voucherDustLabel}: ${copy.voucherDustValue(dustVoucher)}`;
         {/* Header */}
         <div className="wizard-modal-header">
           <div>
-            <div className="wizard-step-pill mono">{copy.stepOf(step)}</div>
+            {activeWizardTab === 'wizard' && (
+              <div className="wizard-step-pill mono">{copy.stepOf(step)}</div>
+            )}
             <h2 className="wizard-modal-title">{copy.title}</h2>
           </div>
           <div className="wizard-header-actions">
@@ -355,16 +360,40 @@ ${copy.voucherDustLabel}: ${copy.voucherDustValue(dustVoucher)}`;
           </div>
         </div>
 
-        {/* Progress Bar */}
-        <div className="wizard-progress-track">
-          <div
-            className="wizard-progress-fill"
-            style={{ width: `${(step / 5) * 100}%` }}
-          />
+        {/* Mode Tabs */}
+        <div className="wizard-tabs">
+          <button
+            type="button"
+            className={`wizard-tab-btn ${activeWizardTab === 'wizard' ? 'active' : ''}`}
+            onClick={() => setActiveWizardTab('wizard')}
+          >
+            Setup Wizard
+          </button>
+          <button
+            type="button"
+            className={`wizard-tab-btn ${activeWizardTab === 'reseller' ? 'active' : ''}`}
+            onClick={() => setActiveWizardTab('reseller')}
+          >
+            Reseller Analyse
+          </button>
         </div>
+
+        {/* Progress Bar */}
+        {activeWizardTab === 'wizard' && (
+          <div className="wizard-progress-track">
+            <div
+              className="wizard-progress-fill"
+              style={{ width: `${(step / 5) * 100}%` }}
+            />
+          </div>
+        )}
 
         {/* Body */}
         <div className="wizard-modal-body">
+          {activeWizardTab === 'reseller' ? (
+            <ResellerDealAnalyzer t={translations[wizardLang] || translations.en} />
+          ) : (
+            <>
           {/* STEP 1: TARGET ITEM */}
           {step === 1 && (
             <div className="wizard-step-content">
@@ -684,45 +713,59 @@ ${copy.voucherDustLabel}: ${copy.voucherDustValue(dustVoucher)}`;
               </div>
             </div>
           )}
+            </>
+          )}
         </div>
 
         {/* Footer */}
         <div className="wizard-modal-footer">
-          {step > 1 && step < 5 && (
-            <button
-              type="button"
-              className="wizard-btn-secondary"
-              onClick={() => setStep(step - 1)}
-            >
-              {copy.back}
-            </button>
-          )}
-          {step === 5 && (
-            <>
-              <button
-                type="button"
-                className="wizard-btn-secondary"
-                onClick={handleStartOver}
-              >
-                {copy.startOver}
-              </button>
-              <button
-                type="button"
-                className="wizard-btn-primary"
-                onClick={handleCopy}
-              >
-                {copy.copySummary}
-              </button>
-            </>
-          )}
-          {step < 5 && (
+          {activeWizardTab === 'reseller' ? (
             <button
               type="button"
               className="wizard-btn-primary"
-              onClick={() => setStep(step + 1)}
+              onClick={handleDoneClose}
             >
-              {step === 4 ? copy.seeSummary : copy.next}
+              Close
             </button>
+          ) : (
+            <>
+              {step > 1 && step < 5 && (
+                <button
+                  type="button"
+                  className="wizard-btn-secondary"
+                  onClick={() => setStep(step === 3 && targetType === 'spin' ? 1 : step - 1)}
+                >
+                  {copy.back}
+                </button>
+              )}
+              {step === 5 && (
+                <>
+                  <button
+                    type="button"
+                    className="wizard-btn-secondary"
+                    onClick={handleStartOver}
+                  >
+                    {copy.startOver}
+                  </button>
+                  <button
+                    type="button"
+                    className="wizard-btn-primary"
+                    onClick={handleCopy}
+                  >
+                    {copy.copySummary}
+                  </button>
+                </>
+              )}
+              {step < 5 && (
+                <button
+                  type="button"
+                  className="wizard-btn-primary"
+                  onClick={() => setStep(step === 1 && targetType === 'spin' ? 3 : step + 1)}
+                >
+                  {step === 4 ? copy.seeSummary : copy.next}
+                </button>
+              )}
+            </>
           )}
         </div>
       </div>
